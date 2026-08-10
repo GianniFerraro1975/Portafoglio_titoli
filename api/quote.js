@@ -2,10 +2,13 @@ const https = require('https');
 
 module.exports = async function handler(req, res) {
   const symbol = String(req.query.symbol || '').trim().toUpperCase();
+  const search = String(req.query.search || '').trim().toUpperCase();
   const token = String(req.headers['x-finnhub-token'] || '').trim();
-  if (!symbol || !token) return res.status(400).json({ error: 'Simbolo o API key mancante' });
+  if ((!symbol && !search) || !token) return res.status(400).json({ error: 'Simbolo o API key mancante' });
 
-  const endpoint = `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${encodeURIComponent(token)}`;
+  const endpoint = search
+    ? `https://finnhub.io/api/v1/search?q=${encodeURIComponent(search)}&token=${encodeURIComponent(token)}`
+    : `https://finnhub.io/api/v1/quote?symbol=${encodeURIComponent(symbol)}&token=${encodeURIComponent(token)}`;
   https.get(endpoint, apiRes => {
     let body = '';
     apiRes.on('data', chunk => body += chunk);
@@ -21,3 +24,4 @@ module.exports = async function handler(req, res) {
     });
   }).on('error', () => res.status(502).json({ error: 'Impossibile contattare il provider' }));
 };
+
