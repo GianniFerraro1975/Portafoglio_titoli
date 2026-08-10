@@ -17,7 +17,7 @@
     <section class="panel ledger"><div class="panel-head"><h2>Movimenti</h2></div><div class="table-wrap" id="transactions"></div></section>
   </main>
   <div class="modal" id="tradeModal" role="dialog" aria-modal="true" aria-labelledby="tradeTitle"><form class="dialog" id="tradeForm"><h2 id="tradeTitle">Nuova operazione</h2><div class="grid"><div class="field"><label for="type">Tipo</label><select id="type"><option value="buy">Acquisto</option><option value="sell">Vendita</option></select></div><div class="field"><label for="symbol">Ticker Finnhub</label><input id="symbol" required placeholder="es. AAPL o ENI.MI"></div><div class="field"><label for="quantity">Quantità</label><input id="quantity" type="number" required min="0.000001" step="any" placeholder="0"></div><div class="field"><label for="price">Prezzo unitario</label><input id="price" type="number" required min="0.000001" step="any" placeholder="0,00"></div><div class="field"><label for="currency">Valuta</label><select id="currency"><option>EUR</option><option>USD</option></select></div><div class="field"><label for="date">Data</label><input id="date" type="date" required></div></div><div class="message" id="formMessage"></div><div class="actions"><button type="button" class="btn" id="cancelTrade">Annulla</button><button class="btn primary" type="submit">Registra</button></div></form></div>
-  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script>
     const initialPositions=[
       ['ABBOTT LABORATORIES','US0028241000',95,'ABT','USD',1],['ALPHABET-C SHS -C-','US02079K1079',60,'GOOG','USD',1],
